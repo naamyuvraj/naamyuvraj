@@ -277,7 +277,7 @@ ASKS = [("Claude", "orange", "When is my next match?", ["Booked court 3 last wee
 
 def system(phone):
     P = 12   # seconds per question
-    W, H = (440, 690) if phone else (860, 560)
+    W, H = (440, 700) if phone else (860, 590)
     cx, cy, rx, ry = (214, 262, 262, 142) if phone else (262, 288, 325, 180)
     lx, ly, lead = (8, 480, 36) if phone else (572, 222, 44)          # the shortlist
     ax, ay = (1, 88) if phone else (565, 54)                           # the answer
@@ -568,12 +568,13 @@ def stack(phone):
     names = [n for _, group in STACK for n in group]
     per, size = (5, 40) if phone else (13, 36)
     W, lead = (440, 72) if phone else (860, 68)
-    step = (W - size) / (per - 1)
-    H = math.ceil(len(names) / per) * lead - lead + size + 12
+    pad = 4    # room for the ripple
+    step = (W - size - 2 * pad) / (per - 1)
+    H = math.ceil(len(names) / per) * lead - lead + size + 18
 
     def make(c):
         css = ".s{transform-box:fill-box;transform-origin:center;animation:s 9s ease-in-out infinite both}@keyframes s{0%,8%,100%{transform:none}4%{transform:translateY(-4px) scale(1.12)}}"
-        b = "".join(logo(n, k % per * step, 6 + k // per * lead, size, f'class="s" style="animation-delay:{(k % per + k // per) * .11:.2f}s" fill="{brand(n, c)}"')
+        b = "".join(logo(n, pad + k % per * step, 10 + k // per * lead, size, f'class="s" style="animation-delay:{(k % per + k // per) * .11:.2f}s" fill="{brand(n, c)}"')
                     for k, n in enumerate(names))
         return css, b
     save("stack-phone" if phone else "stack", W, H, "Stack. " + " ".join(f"{l}: {', '.join(n)}." for l, n in STACK), make)
@@ -638,7 +639,7 @@ def dop(c, phone):
 def snack(c, phone):
     """450 dots for 4,500 events, ten coins for the first ₹10,000."""
     T = 16
-    cols, rows, gx, gy, g = (30, 15, 33, 146, 12.9) if phone else (50, 9, 34, 128, 12.1)
+    cols, rows, gx, gy, g = (30, 15, 34, 156, 12.8) if phone else (50, 9, 34, 128, 12.1)
     gold = c["gold"]
     css = ".tw{animation:tw 5s ease-in-out infinite}@keyframes tw{50%{opacity:.5}}"
     b = ""
@@ -650,7 +651,7 @@ def snack(c, phone):
     bottom = gy + rows * g + 14
     b += text("Every dot is 10 events", 28, bottom + (6 if phone else 28), 17, c["muted"])
     # coins
-    cx, base, rx, h = (366, 404, 34, 3.4) if phone else (764, 236, 46, 9)
+    cx, base, rx, h = (366, 414, 34, 3.4) if phone else (764, 236, 46, 9)
     for k in range(10):
         y = base - k * (h + 1.5)
         t = 3 + k * 2.8
