@@ -581,20 +581,42 @@ def stack(phone):
 
 
 # ------------------------------------------------ wide project panels: the drawing is the data
+ABOUT = {
+    "dop-collect": "Syncs every account from the agent portal, shows who's due and packs collections into lists. In a free pilot with agents in Maharashtra.",
+    "snackbag": "Browse snacks, drinks and noodles, fill a cart and pay with Razorpay. Past orders stay in your history.",
+    "otpservice": "Sends codes straight through Meta's API, so no SMS gateway and no monthly fee. Five wrong tries kill a code.",
+    "openbox": "Upload a project, share it with your team and edit it in the browser. Every commit keeps a diff of what changed.",
+    "brobalance": "Add your friends, log who paid and see who owes what. On the web and as a Flutter app.",
+}
+
+
+def wrap(s, size, room):
+    lines = [""]
+    for w in s.split(" "):
+        if lines[-1] and width(lines[-1] + " " + w, size) > room:
+            lines.append("")
+        lines[-1] = (lines[-1] + " " + w).strip()
+    return lines
+
+
 def panel(name, hue, title, line, stack, stats, art, phone):
-    W, H = (440, 560) if phone else (860, 400)
+    size, lead = (16.5, 24) if phone else (18, 26)
+    about = wrap(ABOUT[name], size, 384 if phone else 660)
+    dy = len(about) * lead + (8 if phone else 6)
+    W, H = (440, 560 + dy) if phone else (860, 400 + dy)
 
     def make(c):
         c = tint(c, hue)
         css, a = art(c, phone)
         b = text(title, 28, 54, 28, c["ink"], 700) + text(line, 28, 86, 18.5 if phone else 21, c["ink"])
-        b += tech(stack.split(", "), 28, 102, 24, c) if phone else tech(stack.split(", "), W - 28, 28, 28, c, True)
-        b += a
+        b += "".join(text(l, 28, 116 + i * lead, size, c["muted"]) for i, l in enumerate(about))
+        b += tech(stack.split(", "), 28, 102 + dy, 24, c) if phone else tech(stack.split(", "), W - 28, 28, 28, c, True)
+        b += f'<g transform="translate(0 {dy})">{a}</g>'
         for i, (v, s) in enumerate(stats):
-            x, y = (28 + i % 2 * 200, 448 + i // 2 * 66) if phone else (28 + i * 208, H - 54)
+            x, y = (28 + i % 2 * 200, 448 + dy + i // 2 * 66) if phone else (28 + i * 208, H - 54)
             b += text(v, x, y, 26 if phone else 30, c["ink"], 600) + text(s, x, y + 25, 17, c["muted"])
         return css, b
-    save(name + ("-phone" if phone else ""), W, H, f"{title}. {line}. " + ", ".join(f"{v} {s}" for v, s in stats) + f". {stack}.", make, (28, 24, W - 56, H - 12))
+    save(name + ("-phone" if phone else ""), W, H, f"{title}. {line}. {ABOUT[name]} " + ", ".join(f"{v} {s}" for v, s in stats) + f". {stack}.", make, (28, 24, W - 56, H - 12))
 
 
 def dop(c, phone):
@@ -668,15 +690,19 @@ def snack(c, phone):
 
 # ------------------------------------------------ smaller projects, as full-width strips
 def strip(name, hue, title, line, stack, art, phone):
-    W, H = (440, 320) if phone else (860, 200)
+    size, lead = (16.5, 24) if phone else (18, 26)
+    about = wrap(ABOUT[name], size, 384 if phone else 480)
+    dy = len(about) * lead + 8
+    W, H = (440, 334 + dy) if phone else (860, 186 + dy)
 
     def make(c):
         c = tint(c, hue)
-        css, a = art(c, *((150, 164) if phone else (560, 48)))
-        y = 54 if phone else 76
-        b = text(title, 28, y, 28, c["ink"], 700) + text(line, 28, y + 32, 18.5 if phone else 21, c["ink"]) + tech(stack.split(", "), 28, y + 50, 24, c)
+        css, a = art(c, *((150, 178 + dy) if phone else (560, round(H / 2 - 64))))
+        y = 54
+        b = text(title, 28, y, 28, c["ink"], 700) + text(line, 28, y + 32, 18.5 if phone else 21, c["ink"]) + tech(stack.split(", "), 28, y + 48 + dy, 24, c)
+        b += "".join(text(l, 28, y + 62 + i * lead, size, c["muted"]) for i, l in enumerate(about))
         return css, b + a
-    save(name + ("-phone" if phone else ""), W, H, f"{title}. {line}. {stack}.", make, (28, 18, W - 56, H - 36))
+    save(name + ("-phone" if phone else ""), W, H, f"{title}. {line}. {ABOUT[name]} {stack}.", make, (28, 18, W - 56, H - 36))
 
 
 def otp(c, ox, oy):
@@ -701,9 +727,9 @@ def otp(c, ox, oy):
 
 
 def openbox(c, ox, oy):
-    """Commits on a branch slide into the gap waiting for them on main."""
+    """Edits slide down and become commits in the history."""
     T, a, n = 9, 17, 8
-    ox -= 46
+    ox -= 46 if ox < 300 else 18
     P = lambda i, lane: (ox + i * 24 + lane * 50, oy + i * 12 - lane * 25)
     css = f".f{{animation:f {T}s infinite both}}@keyframes f{{0%{{opacity:0}}5%,93%{{opacity:1}}98%,100%{{opacity:0}}}}"
     b = "".join(f'<path d="M{P(-.6, l)[0]:.0f} {P(-.6, l)[1] + a:.0f}L{P(e, l)[0]:.0f} {P(e, l)[1] + a:.0f}" stroke="{c["line"]}" stroke-width="2"/>' for l, e in ((0, n - .2), (1, n - .2)))
@@ -717,9 +743,9 @@ def openbox(c, ox, oy):
         else:
             b += prism(x, y, a, 15, c["past"])
     x, y = P(n, 0)
-    b += text("main", x + 2, y + 18, 16, c["muted"])
+    b += text("commits", x + 2, y + 18, 16, c["muted"])
     x, y = P(n, 1)
-    return css, b + text("branch", x + 2, y + 18, 16, c["muted"])
+    return css, b + text("edits", x + 2, y + 18, 16, c["muted"])
 
 
 def bro(c, ox, oy):
