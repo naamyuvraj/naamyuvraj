@@ -1,19 +1,67 @@
-## ABOUT ME
-Hi, I'm Yuvraj 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="yuvraj, drawn in dots that turn into code on a laptop, a bug, a green tick, a rocket and a badminton racket"></picture>
 
-I'm a B.Tech Computer Science student specializing in AI/ML at Newton School of Technology, Pune (Class of 2028). I'm passionate about full-stack development, problem-solving, and building impactful products.
+<picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/intro-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/intro-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><img src="assets/intro-light.svg" width="100%" alt="I build memory for LLMs. Software engineering intern at Maximem.ai. After work I ship my own products, like DOP Collect for India Post agents."></picture>
 
-*  **Tech Stack:** MERN Stack (MongoDB, Express, React, Node), TypeScript, Python
-* **Currently:** Honing DSA, System Design, and scaling my startup.
-*  **Highlights:** SIH '24 Runner-up, Google Big Code Qualifier, Open-source contributor (VS Code).
+<picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/badges-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/badges-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/badges-dark.svg"><img src="assets/badges-light.svg" width="100%" alt="Runner-up, Smart India Hackathon 2024. CS (AI/ML), class of 2028. Google Big Code qualifier."></picture>
 
+<p>
+  <a href="https://naamyuvraj.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg"><img src="assets/link-portfolio-light.svg" width="128" alt="Portfolio"></picture></a>
+  <a href="https://www.linkedin.com/in/naamyuvraj/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" width="128" alt="LinkedIn"></picture></a>
+  <a href="https://www.instagram.com/naam.yuvraj/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-instagram-dark.svg"><img src="assets/link-instagram-light.svg" width="128" alt="Instagram"></picture></a>
+  <a href="mailto:naam.yuvraj@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" width="128" alt="Email"></picture></a>
+</p>
 
+<h3><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/h-work-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/h-work-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-dark.svg"><img src="assets/h-work-light.svg" width="100%" alt="Work"></picture></h3>
 
-## SOCIALS
-[![Portfolio](https://img.shields.io/badge/Portfolio-%23000000.svg?logo=vercel&logoColor=white)](https://naamyuvraj.in)
+At [Maximem.ai](https://www.maximem.ai) I rebuilt the retrieval behind [Vity](https://www.maximem.ai/vity)'s MCP server. I also shipped [Sound Like Me](https://www.maximem.ai/vity/apps/sound-like-me), which rewrites drafts in the user's own voice in under 400ms.
 
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/naam.yuvraj) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/yuvraj-mandal-b4ab85325) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:naam.yuvraj@gmail.com) 
-# TECH STACK
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Vue.js](https://img.shields.io/badge/vue.js-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=for-the-badge&logo=firebase&logoColor=ffcd34) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![Chart.js](https://img.shields.io/badge/chart.js-F5788D.svg?style=for-the-badge&logo=chart.js&logoColor=white) ![Nodemon](https://img.shields.io/badge/NODEMON-%23323330.svg?style=for-the-badge&logo=nodemon&logoColor=%BBDEAD) ![Quasar](https://img.shields.io/badge/Quasar-16B7FB?style=for-the-badge&logo=quasar&logoColor=black) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
+<picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/system-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/system-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/system-dark.svg"><img src="assets/system-light.svg" width="100%" alt="A question from Claude, ChatGPT or Cursor goes through an MCP server into a 3D space of memories. The closest ones fly out, an LLM judge puts the best first, and it goes back as the answer."></picture>
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+<picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/metrics-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/metrics-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg"><img src="assets/metrics-light.svg" width="100%" alt="Follow-up accuracy: 13% to 96%. Right memory found: 45% to 53%. nDCG@5: 0.57 to 0.64."></picture>
+
+<h3><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/h-projects-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/h-projects-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.svg"><img src="assets/h-projects-light.svg" width="100%" alt="Projects"></picture></h3>
+
+<a href="https://dopcollect.in"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/dop-collect-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/dop-collect-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dop-collect-dark.svg"><img src="assets/dop-collect-light.svg" width="100%" alt="DOP Collect: about 47 portal pages read in about 90 seconds, lists packed to 20,000 rupees, 585 tests"></picture></a>
+
+<a href="https://snack-bag.vercel.app"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/snackbag-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/snackbag-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/snackbag-dark.svg"><img src="assets/snackbag-light.svg" width="100%" alt="SnackBag: 4,500+ events, 400+ daily users, 10,000+ rupees in 10 days, 0 failed payments"></picture></a>
+
+<a href="https://github.com/naamyuvraj/otpservice-sdk"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/otpservice-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/otpservice-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/otpservice-dark.svg"><img src="assets/otpservice-light.svg" width="100%" alt="otpservice-sdk: open-source login codes on WhatsApp, for Supabase and Deno"></picture></a>
+
+<a href="https://openbox-dev4ce.vercel.app"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/openbox-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/openbox-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/openbox-dark.svg"><img src="assets/openbox-light.svg" width="100%" alt="OpenBox: version control in the browser"></picture></a>
+
+<a href="https://brobalance.vercel.app"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/brobalance-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/brobalance-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/brobalance-dark.svg"><img src="assets/brobalance-light.svg" width="100%" alt="BroBalance: keeps score of money between friends"></picture></a>
+
+<h3><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/h-stack-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/h-stack-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-dark.svg"><img src="assets/h-stack-light.svg" width="100%" alt="Stack"></picture></h3>
+
+<picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/stack-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/stack-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Languages: Python, TypeScript, JavaScript, Dart, SQL. AI and ML: PyTorch, scikit-learn, MCP, pandas, NumPy. Data: PostgreSQL, Redis, Neo4j, MongoDB, Supabase. Apps: Next.js, React, Node.js, Express, Flutter. Shipping: Docker, Git, Vercel, Render, Tailwind."></picture>
+
+<h3><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/h-year-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/h-year-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-year-dark.svg"><img src="assets/h-year-light.svg" width="100%" alt="My year"></picture></h3>
+
+<picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/year-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/year-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/year-dark.svg"><img src="assets/year-light.svg" width="100%" alt="My GitHub contributions over the last year as a 3D calendar, with languages used"></picture>
+
+<br>
+
+<a href="https://github.com/naamyuvraj/naamyuvraj/issues/new?title=Add%20my%20block&body=Press%20submit%20and%20your%20block%20lands%20in%20a%20few%20minutes."><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/blocks-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/blocks-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/blocks-dark.svg"><img src="assets/blocks-light.svg" width="100%" alt="Visitor blocks. Click to add yours."></picture></a>
+
+<h3><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/h-more-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/h-more-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-more-dark.svg"><img src="assets/h-more-light.svg" width="100%" alt="More"></picture></h3>
+
+<details>
+<summary>How DOP Collect works</summary>
+<br>
+
+India Post agents collect monthly deposits door to door, usually with a paper diary. The app syncs their accounts from the agent portal, shows who's due, and packs collections into lists under the ₹20,000 cap.
+
+It's offline-first: the whole book lives in SQLite on the phone, so it works with no signal. It's in a free pilot with agents in Maharashtra. [Source](https://github.com/naamyuvraj/DOP-Collect)
+
+</details>
+
+<details>
+<summary>Background</summary>
+<br>
+
+- Maximem.ai, Bengaluru, since July 2026
+- Newton School of Technology, Pune
+- At Smart India Hackathon we built [NavSmart](https://nav-smart-projects.vercel.app/), a route planner for Delhi Transport Corporation
+- University-level badminton, published poetry
+
+</details>
