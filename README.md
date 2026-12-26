@@ -37,7 +37,7 @@ At [Maximem.ai](https://www.maximem.ai) I rebuilt the retrieval behind [Vity](ht
 
 <h3><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/h-year-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/h-year-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-year-dark.svg"><img src="assets/h-year-light.svg" width="100%" alt="My year"></picture></h3>
 
-<picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/year-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/year-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/year-dark.svg"><img src="assets/year-light.svg" width="100%" alt="My GitHub contributions over the last year as a 3D calendar, with languages used"></picture>
+<a href="https://naamyuvraj.github.io/naamyuvraj/"><picture><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/year-phone-dark.svg"><source media="(max-width: 1011px)" srcset="assets/year-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/year-dark.svg"><img src="assets/year-light.svg" width="100%" alt="My GitHub contributions over the last year as a 3D calendar, with languages used"></picture></a>
 
 <br>
 

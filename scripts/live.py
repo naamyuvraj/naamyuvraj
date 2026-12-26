@@ -5,7 +5,7 @@
 
 Run by .github/workflows/live.yml.
 """
-import collections, datetime, json, os, re, sys, urllib.request, zlib
+import collections, datetime, json, os, re, sys, time, urllib.request, zlib
 from build import OUT, prism, save, text, tile
 
 LOGIN = "naamyuvraj"
@@ -56,6 +56,7 @@ def year(user, phone):
                "@keyframes side{0%{transform:none}3%,5%{transform:scaleY(.35)}10%{transform:scaleY(1.1)}13%,100%{transform:none}}"
                "@keyframes lid{0%{transform:none}3%,5%{transform:translateY(calc(var(--h)*.65))}10%{transform:translateY(calc(var(--h)*-.1))}13%,100%{transform:none}}"
                f".f{{opacity:0;animation:f {T}s linear var(--d,0s) infinite both}}@keyframes f{{0%{{opacity:0}}3%{{opacity:.45}}12%,100%{{opacity:0}}}}"
+               f".v{{animation:v {T}s ease-out var(--d) infinite both}}@keyframes v{{0%{{opacity:0;transform:translateY(8px)}}2%,7%{{opacity:1;transform:none}}10%,100%{{opacity:0;transform:none}}}}"
                f".c{{opacity:0;animation:{T}s step-end infinite both}}"
                ".live{transform-box:fill-box;transform-origin:center;animation:live 2s ease-out infinite}@keyframes live{from{transform:scale(.6);opacity:1}to{transform:scale(3);opacity:0}}")
         b = f'<path d="{"".join(tile(*P(w, d["weekday"]), a) for w, d in days)}" fill="{c["line"]}" fill-opacity=".45"/>'
@@ -69,11 +70,25 @@ def year(user, phone):
                 x, y = P(w, 7)
                 b += text(fmt(ds[0]["date"], "%b"), x - 8, y + 12, size, c["muted"], anchor="end")
             seen = m
+        # data-d and data-n feed the hover labels in index.html
         for w, d in sorted(days, key=lambda p: p[0] + p[1]["weekday"]):
             n = d["contributionCount"]
+            b += f'<g data-d="{d["date"]}" data-n="{n}">'
+            if not n:
+                b += f'<path fill="{c["ink"]}" fill-opacity="0" d="{tile(*P(w, d["weekday"]), a)}"/>'
             if n:
                 x, y = P(w, d["weekday"])
                 b += prism(x, y + a * .06, a * .88, 3 + tall * n / top, ramp[level(n)], "t", f"--d:{at(w):.2f}s;")
+            b += "</g>"
+        # as the sweep passes, busy days show their number, biggest first and never on top of each other
+        spots = [(P(best[0], best[1]["weekday"])[0], P(best[0], best[1]["weekday"])[1] - 3 - tall - 36)]
+        for w, d in sorted(days, key=lambda p: -p[1]["contributionCount"]):
+            n = d["contributionCount"]
+            x, y = P(w, d["weekday"])
+            y -= 3 + tall * n / top + 7
+            if level(n) >= (4 if phone else 2) and all(abs(x - u) > size * 1.4 or abs(y - v) > size * 1.2 for u, v in spots) and (w, d) != best:
+                spots.append((x, y))
+                b += f'<g class="v" opacity="0" pointer-events="none" style="--d:{at(w) + 1.4:.2f}s">{text(str(n), x, y, size, c["ink"], 600, "middle")}</g>'
         # best day
         w, d = best
         x, y = P(w, d["weekday"])
@@ -86,23 +101,23 @@ def year(user, phone):
         y += a / 2
         b += f'<circle class="live" cx="{x:.1f}" cy="{y:.1f}" r="6" fill="none" stroke="{c["accent"]}" stroke-width="2"/><circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{c["accent"]}"/>'
         b += text("today", x + 24, y + 6, size, c["muted"])
-        # total stays put; the line under it counts along with the sweep
+        # the total counts up with the sweep and lands on the real number
         cx, cy, big = (2, 52, 60) if phone else (W - 2, 78, 92)
         anchor = "start" if phone else "end"
-        b += text(str(total), cx, cy, big, c["ink"], 600, anchor) + text("contributions in the last year", cx, cy + 32, 20, c["ink"], anchor=anchor)
         run, marks = 0, []
         for w, ds in enumerate(weeks):
             run += sum(x["contributionCount"] for x in ds)
-            line = f"{fmt(ds[-1]['date'], '%b')}, {run} so far"
+            line = (run, f"contributions by {fmt(ds[-1]['date'], '%B')}")
             if w and line != marks[-1][1] or not w:
                 marks.append(((at(w) + .5) / T * 100, line))
         done = marks[-1][0] + 4
         css += f".cz{{opacity:1;animation-name:cz}}@keyframes cz{{0%{{opacity:1}}{marks[0][0]:.2f}%{{opacity:0}}{done:.2f}%,100%{{opacity:1}}}}"
-        b += f'<g class="c cz">{text(f"{active} active days, busiest in {busy}", cx, cy + 59, 20, c["muted"], anchor=anchor)}</g>'
+        number = lambda n: text(str(n), cx, cy, big, c["ink"], 600, anchor)
+        b += f'<g class="c cz">{number(total)}{text("contributions in the last year", cx, cy + 32, 20, c["ink"], anchor=anchor)}{text(f"{active} active days, busiest in {busy}", cx, cy + 59, 20, c["muted"], anchor=anchor)}</g>'
         for i, (t, line) in enumerate(marks):
             end = marks[i + 1][0] if i + 1 < len(marks) else done
             css += f".c{i}{{animation-name:c{i}}}@keyframes c{i}{{0%{{opacity:0}}{t:.2f}%{{opacity:1}}{end:.2f}%,100%{{opacity:0}}}}"
-            b += f'<g class="c c{i}">{text(line, cx, cy + 59, 20, c["muted"], anchor=anchor)}</g>'
+            b += f'<g class="c c{i}">{number(line[0])}{text(line[1], cx, cy + 32, 20, c["ink"], anchor=anchor)}</g>'
         # colour key
         kx, ky = (2, H - 104) if phone else (2, H - 126)
         b += text("Fewer", kx, ky, 16, c["muted"])
@@ -184,8 +199,14 @@ def add_visitor(login):
 def fetch():
     req = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": QUERY, "variables": {"l": LOGIN}}).encode(),
                                  {"Authorization": "bearer " + os.environ["GITHUB_TOKEN"], "User-Agent": "profile-readme"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    for wait in (2, 6, None):
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return json.load(r)
+        except OSError:    # timeouts and API errors
+            if wait is None:
+                raise
+            time.sleep(wait)
 
 
 if __name__ == "__main__":

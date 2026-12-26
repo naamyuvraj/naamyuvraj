@@ -828,7 +828,7 @@ if __name__ == "__main__":
         heading("stack", "Stack", "", phone)
         heading("work", "Work", "", phone)
         heading("projects", "Projects", "", phone)
-        heading("year", "My year", "Live from GitHub, redrawn every 6 hours", phone)
+        heading("year", "My year", "Live from GitHub. Click to explore each day", phone)
         heading("more", "More", "", phone)
         system(phone)
         metrics(phone)
